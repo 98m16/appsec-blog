@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+*.log
+.env
+*.pot
+*.db
+.DS_Store
+Exam_django_blog_M2_MICDA.pdf
+DOCUMENTATION.md
+media/*

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer l'Article{% endblock %}
+
+{% block content %}
+<h1>Confirmer la suppression</h1>
+<p>Êtes-vous sûr de vouloir supprimer "{{ object.titre }}" ?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Supprimer</button>
+    <a href="{% url 'article_list' %}">Annuler</a>
+</form>
+{% endblock %}

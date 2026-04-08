@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AppSec Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'article_list' %}">AppSec Blog</a>
+            <span class="nav-links">
+                <a href="{% url 'article_list' %}">Accueil</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'article_create' %}">Nouvel Article</a>
+                <a href="/admin/">Admin</a>
+                {% endif %}
+            </span>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AppSec Blog - Matar Toure | Master 2 MICDA</p>
+    </footer>
+</body>
+</html>

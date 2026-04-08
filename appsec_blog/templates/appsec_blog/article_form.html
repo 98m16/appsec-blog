@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Modifier{% else %}Créer{% endif %} un Article{% endblock %}
+
+{% block content %}
+<h1>{% if object %}Modifier{% else %}Créer{% endif %} un Article</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <p>
+        <label for="id_titre">Titre:</label><br>
+        {{ form.titre }}
+    </p>
+    <p>
+        <label for="id_contenu">Contenu:</label><br>
+        {{ form.contenu }}
+    </p>
+    <p>
+        <label for="id_auteur">Auteur:</label><br>
+        {{ form.auteur }}
+    </p>
+    <p>
+        <label for="id_image">Image:</label><br>
+        {{ form.image }}
+    </p>
+    <button type="submit">Enregistrer</button>
+    <a href="{% url 'article_list' %}">Annuler</a>
+</form>
+{% endblock %}
